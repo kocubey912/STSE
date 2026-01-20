@@ -1,0 +1,15 @@
+filebeat.inputs:
+- type: log
+  enabled: true
+  paths:
+    - /var/log/nginx/*.log  # Filebeat caută aici în interiorul containerului
+
+output.elasticsearch:
+  hosts: ["http://elasticsearch:9200"]
+  pipeline: "nginx_logs_pipeline" # Folosește pipeline-ul Grok creat anterior
+
+# Setări necesare pentru a rula în Docker fără erori de permisiuni
+logging.level: info
+filebeat.config.modules:
+  path: ${path.config}/modules.d/*.yml
+  reload.enabled: false
